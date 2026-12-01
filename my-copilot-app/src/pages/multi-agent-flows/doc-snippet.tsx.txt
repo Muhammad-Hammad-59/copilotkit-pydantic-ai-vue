@@ -1,0 +1,4 @@
+
+<CopilotKit runtimeUrl="<copilot-runtime-url>" agent="<the-name-of-the-agent>">
+  {/* Your application components */}
+</CopilotKit>

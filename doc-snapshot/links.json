@@ -1,0 +1,46 @@
+{
+ "root": "vue/pydantic-ai",
+ "savedAt": "2026-12-01",
+ "pages": {
+  "/vue/pydantic-ai/telemetry": [],
+  "/vue/pydantic-ai/frontend-tools": [],
+  "/vue/pydantic-ai/webmcp": [
+   "/vue/pydantic-ai/frontend-tools"
+  ],
+  "/vue/pydantic-ai": [
+   "/vue/pydantic-ai/backend/copilot-runtime",
+   "/vue/pydantic-ai/inspector"
+  ],
+  "/vue/pydantic-ai/build-with-agents": [],
+  "/vue/pydantic-ai/multi-agent/subagents": [
+   "/vue/pydantic-ai/shared-state",
+   "/vue/pydantic-ai/shared-state/streaming"
+  ],
+  "/vue/pydantic-ai/headless-threads": [
+   "/vue/pydantic-ai/intelligence/quickstart",
+   "/vue/pydantic-ai/intelligence/self-hosting",
+   "/vue/pydantic-ai/intelligence/threads-explained",
+   "/vue/pydantic-ai/threads-import"
+  ],
+  "/vue/pydantic-ai/community-frameworks": [],
+  "/vue/pydantic-ai/prebuilt-components": [],
+  "/vue/pydantic-ai/prebuilt-components/copilot-threads-drawer": [],
+  "/vue/pydantic-ai/custom-look-and-feel/slots": [],
+  "/vue/pydantic-ai/custom-look-and-feel/headless-ui": [],
+  "/vue/pydantic-ai/shared-state/rendering-in-app": [],
+  "/vue/pydantic-ai/shared-state": [],
+  "/vue/pydantic-ai/generative-ui/tool-based": [],
+  "/vue/pydantic-ai/shared-state/agent-readonly": [],
+  "/vue/pydantic-ai/generative-ui/tool-rendering": [],
+  "/vue/pydantic-ai/generative-ui/mcp-apps": [],
+  "/vue/pydantic-ai/human-in-the-loop/useInterrupt": [
+   "/vue/pydantic-ai/human-in-the-loop"
+  ],
+  "/vue/pydantic-ai/human-in-the-loop": [],
+  "/vue/pydantic-ai/human-in-the-loop/headless": [
+   "/vue/pydantic-ai/human-in-the-loop/useInterrupt"
+  ],
+  "/vue/pydantic-ai/human-in-the-loop/governed-actions": [],
+  "/vue/pydantic-ai/multi-agent-flows": []
+ }
+}

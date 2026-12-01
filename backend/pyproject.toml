@@ -1,0 +1,11 @@
+[project]
+name = "backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+# Pydantic AI quickstart: uv add 'pydantic-ai-slim[ag-ui,openai]>=2,<3' 'starlette>=0.46.2' uvicorn
+dependencies = [
+    "pydantic-ai-slim[ag-ui,openai]>=2,<3",
+    "starlette>=0.46.2",
+    "uvicorn",
+    "python-dotenv", # ADDED: Tool Call Rendering's agent.py does `from dotenv import load_dotenv`; the page never installs it
+]
