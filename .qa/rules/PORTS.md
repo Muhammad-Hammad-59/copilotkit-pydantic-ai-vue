@@ -32,7 +32,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8312 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
 |  | 8313 | Python agent server (backend/agent_server.py) |
 |  | 8319 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
-| copilotkit-deepagents-react-native (`deepagents/react-native`) | 8320 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8320 |
+| copilotkit-deepagents-python-react-native (`deepagents/react-native`) | 8320 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8320 |
 |  | 8321 | quickstart Copilot Runtime (MyCopilotApp/server.ts) |
 |  | 8322 | page runtimes (MyCopilotApp/runtime/pages-server.ts, LangGraphAgent), one per guide page with an agent |
 |  | 8323 | Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent |
@@ -118,7 +118,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8332 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
 |  | 8333 | Python agent server (backend/agent_server.py) |
 |  | 8339 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
-| copilotkit-deepagents-react (`deepagents/react`) | 3240 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+| copilotkit-deepagents-python-react (`deepagents/react`) | 3240 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
 |  | 8241 | quickstart agent (backend/main.py, FastAPI tab) |
 |  | 8242 | page agents group A (backend/a, langgraph dev; also the quickstart Deep Agent tab's sample_agent) |
 |  | 8243 | page agents group B (backend/b, langgraph dev): generative UI |
@@ -133,9 +133,115 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8352 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Claude agent |
 |  | 8353 | Claude Agent SDK agent server (agent/src/rn-server.ts, Node) |
 |  | 8359 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| copilotkit-agent-spec-react-native (`agent-spec/react-native`) | 8360 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8360 |
+|  | 8361 | quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent) |
+|  | 8362 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page, each pointing at its Agent Spec agent |
+|  | 8363 | Agent Spec agent server (backend/main.py): the LangGraph and WayFlow pages' backend/app.py and the page agents, one path per page |
+|  | 8369 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| copilotkit-built-in-agent-angular (`built-in-agent/angular`) | 4350 | frontend (ng serve) |
+|  | 4351 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8450 | Copilot Runtime (frontend/server.ts): /api/copilotkit (Intelligence) and /api/copilotkit-builtin |
+|  | 8451 | Express single-route sample runtime |
+|  | 8452 | snippet runtime: Copilot Runtime — Setting up the runtime |
+|  | 8453 | snippet runtime: Copilot Runtime — The default agent |
+|  | 8454 | snippet runtime: Write your own AG-UI agent — Register it in the runtime |
+|  | 8455 | snippet runtime: AgentRunner — Choosing a runner |
+|  | 8456 | snippet runtime: AgentRunner — Bounding in-memory history |
+|  | 8457 | snippet runtime: AgentRunner — SqliteAgentRunner |
+|  | 8458 | snippet runtime: AgentRunner — onConcurrentRun: supersede |
+|  | 8459 | snippet runtime: AgentRunner — MyRunner |
+|  | 8460 | MCP server (mcp-server/server.ts), stand-in for the MCP Servers page's hosts |
+| copilotkit-built-in-agent-react (`built-in-agent/react`) | 3360 | frontend (Next.js dev; every Copilot Runtime route at /api/copilotkit*) |
+|  | 8471 | MCP reference server, Streamable HTTP (server-everything; doc/source 3001), stand-in for the MCP Servers page's hosts |
+|  | 8472 | MCP reference server, SSE (server-everything; doc/source 3002) |
+|  | 8473 | MCP Apps reference server (npm run mcp:apps; not used by the current doc, not started) |
+| copilotkit-built-in-agent-vue (`built-in-agent/vue`) | 5180 | frontend (Vite; doc: 5173, via --port) |
+|  | 8480 | Copilot Runtime (backend/server.ts; doc: 8200, via PORT): /api/copilotkit, -single, -supersede, -sqlite, local MCP stand-ins |
+|  | 8481 | stand-in remote AG-UI agent (backend/harness/remote-agui-server.ts; doc: 8000), HttpAgent target |
+| Strands-Typescript-Angular (`strands-typescript/angular`) | 4250 | frontend (ng serve) |
+|  | 4251 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8250 | Copilot Runtime (frontend/server.ts), /threads mount |
+|  | 8251 | Strands agent server (backend/main.ts, Node): / quickstart agent, /subagents |
+| Strands-Typescript-Vue (`strands-typescript/vue`) | 5140 | frontend (Vite) |
+|  | 8140 | runtime (my-copilot-app, one runtime per path prefix) |
+|  | 8141 | agent for the quickstart and guide pages incl. chat pages (backend/main.ts, Node) |
+|  | 8144 | page agents: generative UI |
+|  | 8145 | the Vue quickstart's own server.ts (quickstart route only) |
+|  | 8146 | page agents: shared state, HITL, sub-agents |
+| Strands-Typscript-React (`strands-typescript/react`) | 3110 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8111 | quickstart agent (backend/main.ts, Node) |
+|  | 8112 | showcase agent server (backend/showcase: Code-tab agents; frontend AGENT_URL) |
+|  | 8113 | page agents from the guide pages' own snippets (backend/pages) |
+| Strands-Typescript-React-Native (`strands-typescript/react-native`) | 8390 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8390 |
+|  | 8391 | quickstart Copilot Runtime (MyCopilotApp/server.ts) |
+|  | 8392 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Strands agent |
+|  | 8393 | Strands agent server (backend/, Node) |
+|  | 8399 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| copilotkit-claude-sdk-typescript-react (`claude-sdk-typescript/react`) | 3370 | frontend (Next.js dev; every Copilot Runtime route at /api/copilotkit*) |
+|  | 8490 | Claude Agent SDK agent server (backend/src/agent-server.ts, Express; doc 8000, AGENT_PORT) |
+| copilotkit-claude-sdk-typescript-angular (`claude-sdk-typescript/angular`) | 4360 | frontend (ng serve) |
+|  | 8540 | Copilot Runtime (frontend/server.ts): /api/copilotkit (Claude agent, Intelligence) and /api/copilotkit-builtin (Built-in Agent pages) |
+|  | 8541 | Claude Agent SDK agent (backend/main.ts, Express, AG-UI over SSE) |
+| copilotkit-claude-sdk-typescript-vue (`claude-sdk-typescript/vue`) | 5190 | frontend (Vite; doc: 5173, via --port / VITE_PORT); proxies /api and /harness to 8550, /agent to 8551 |
+|  | 8550 | Copilot Runtime (backend/src/runtime-server.ts; doc: 8200, via PORT): /api/copilotkit and the per-page runtimes |
+|  | 8551 | Claude Agent SDK agent server (backend/src/agent-server.ts; doc: 8000, via AGENT_PORT / AGENT_URL), one ClaudeAgentAdapter per agent id |
+| copilotkit-claude-sdk-python-react (`claude-sdk-python/react`) | 3380 | frontend (Next.js dev; doc: 3000; every Copilot Runtime route at /api/copilotkit*) |
+|  | 8560 | Claude Agent SDK agent server (backend/src/agent_server.py, FastAPI; doc: 8000, via AGENT_PORT / AGENT_URL) |
+|  | 8561 | reserved: the doc's MCP server example (doc: 3101); no page runs it |
+| copilotkit-claude-sdk-python-angular (`claude-sdk-python/angular`) | 4370 | frontend (ng serve) |
+|  | 8570 | Copilot Runtime (frontend/server.ts): /api/copilotkit, default Claude agent plus every section's agents (frontend/runtime/agents/*.ts) |
+|  | 8571 | Claude Agent SDK Python agent (backend/main.py, FastAPI/uvicorn, AG-UI over SSE; backend/agents/*.py auto-mounted) |
+|  | 8572 | SQLite AgentRunner runtime (frontend/runtime/agents/backend.ts, BACKEND_SQLITE_PORT; Backend pages only) |
+| copilotkit-claude-sdk-python-vue (`claude-sdk-python/vue`) | 5200 | frontend (Vite; source: 5273, via VITE_PORT / --port); proxies /api and /harness to 8580, /agent to 8581 |
+|  | 8580 | Copilot Runtime (frontend/server.ts; source: 8300, via PORT): /api/copilotkit and the per-page runtimes |
+|  | 8581 | Claude Agent SDK (Python) agent server (backend/src/agent_server.py; source: 8100, via AGENT_PORT / AGENT_URL), one ClaudeAgentAdapter per agent id |
+| copilotkit-agent-spec-react (`agent-spec/react`) | 3390 | frontend (Next.js; Copilot Runtime at /api/copilotkit*) |
+|  | 8590 | Agent Spec agent server (backend/main.py), one AG-UI path per page agent |
+| copilotkit-agent-spec-vue (`agent-spec/vue`) | 5210 | frontend (Vite; doc: 5173) |
+|  | 8600 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route; doc: 8200, via PORT) |
+|  | 8601 | Agent Spec agent server (backend/main.py), one AG-UI path per page agent |
+|  | 8602 | per-page Copilot Runtimes (my-copilot-app/server.pages.ts, /<page>/api/copilotkit) |
+| copilotkit-agent-spec-angular (`agent-spec/angular`) | 4380 | frontend (ng serve; doc: 4200) |
+|  | 8610 | Copilot Runtime (frontend/server.ts; doc: 8200), with the MCP Apps / Threads / Voice page runtimes under their own path |
+|  | 8611 | Agent Spec agent server (backend/main.py), one AG-UI path per page agent |
 | copilotkit-pydantic-ai-vue (`pydantic-ai/vue`) | 5180 | frontend (Vite) |
 |  | 8540 | runtime (my-copilot-app/server.runtime.ts, one runtime per path prefix) |
 |  | 8541 | base Pydantic AI agent (backend/main.py): chat, frontend tools, MCP Apps, WebMCP pages |
 |  | 8543 | page agents: tool rendering (backend/pages_genui.py) |
 |  | 8544 | page agents: shared state, HITL, sub-agents (backend/pages_interact.py) |
 |  | 8545 | the Vue quickstart's own server.ts (BuiltInAgent; doc 8200), quickstart route only |
+| copilotkit-pydantic-ai-angular (`pydantic-ai/angular`) | 4340 | frontend (ng serve; doc: 4200) |
+|  | 4341 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8440 | Copilot Runtime (frontend/server.ts; doc: 8200), /threads mount |
+|  | 8441 | Pydantic AI agent server (backend/server.py; doc: 8000): /default (quickstart main.py), /subagents |
+| copilotkit-mastra-angular (`mastra/angular`) | 4390 | frontend (ng serve; doc: 4200) |
+|  | 4391 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8620 | Copilot Runtime (frontend/server.ts; doc: 8200), /threads mount |
+|  | 8621 | Mastra server (backend/, the doc's Mastra project, `PORT=8621 npx mastra dev`; doc: 4111) |
+| copilotkit-mastra-vue (`mastra/vue`) | 5220 | frontend (Vite; doc: 5173) |
+|  | 8630 | Copilot Runtime (backend/server.runtime.ts; doc: 8200): the Mastra agents embedded with MastraAgent.getLocalAgents, one CopilotRuntime per path prefix |
+|  | 8631 | the Vue quickstart's own server.ts (BuiltInAgent; doc: 8200), quickstart route only |
+| copilotkit-strands-agents-py (`strands-agents-py/react`) | 3260 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8261 | quickstart agent (backend/main.py) |
+|  | 8262 | showcase agent server (backend/showcase: Code-tab agents; frontend AGENT_URL) |
+|  | 8263 | page agents from the guide pages' own snippets (backend/pages) |
+| copilotkit-strands-agents-py-angular (`strands-agents-py/angular`) | 4270 | frontend (ng serve) |
+|  | 4271 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8270 | Copilot Runtime (frontend/server.ts), /threads mount |
+|  | 8271 | Strands agent server (backend/agent_server.py, FastAPI), one AG-UI endpoint per agent |
+| copilotkit-strands-agents-py-vue (`strands-agents-py/vue`) | 5280 | frontend (Vite) |
+|  | 8280 | runtime (my-copilot-app/server.strands.ts, one runtime per path prefix) |
+|  | 8281 | Strands agent server (backend/agent_server.py, FastAPI), one AG-UI endpoint per agent |
+|  | 8285 | the Vue quickstart's own server.ts (quickstart route only) |
+| copilotkit-llamaindex-angular (`llamaindex/angular`) | 4400 | frontend (ng serve; doc: 4200) |
+|  | 4401 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8640 | Copilot Runtime (frontend/server.ts; doc: 8200), /threads mount |
+|  | 8641 | LlamaIndex agent server (backend/agent_server.py; doc: 8000): /default (quickstart main.py), /state-io, /subagents |
+| copilotkit-llamaindex-react (`llamaindex/react`) | 3400 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8650 | quickstart agent (backend/main.py; doc: 8000) |
+|  | 8651 | showcase agent server (backend/showcase: Code-tab agents; frontend AGENT_URL) |
+|  | 8652 | page agents from the guide pages' own snippets (backend/pages: /frontend-tools, /state-io, /shared-state, /tool-rendering) |
+| copilotkit-llamaindex-vue (`llamaindex/vue`) | 5660 | frontend (Vite; doc: 5173) |
+|  | 8660 | runtime (my-copilot-app/server.llamaindex.ts; doc: 8200), one runtime per path prefix |
+|  | 8661 | LlamaIndex agent server (backend/agent_server.py; doc: 8000): /default (quickstart main.py), /tool-rendering, /hitl, /state-io, /shared-state, /subagents, each `/run` |
+|  | 8665 | the Vue quickstart's own server.ts (quickstart route only; doc: 8200) |
