@@ -5,8 +5,8 @@ import HeadlessChat from "./HeadlessChat.vue";
 </script>
 
 <template>
-<!-- CHANGED: runtime-url (doc: /api/copilotkit) -> harness runtime 8540 /chat, which registers "my-agent" -->
-<CopilotKitProvider runtime-url="http://localhost:8540/chat/api/copilotkit">
+<!-- CHANGED: runtime-url (doc: /api/copilotkit) -> harness runtime 8700 /chat, which registers "my-agent" -->
+<CopilotKitProvider runtime-url="http://localhost:8700/chat/api/copilotkit">
   <CopilotChatConfigurationProvider agent-id="my-agent">
     <HeadlessChat />
   </CopilotChatConfigurationProvider>

@@ -87,12 +87,12 @@ export const PROJECT: ProjectConfig = {
 
   docBaseUrl: 'https://docs.copilotkit.ai/vue/pydantic-ai',
 
-  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5180',
-  backendUrl: process.env.BACKEND_URL || 'http://localhost:8541',
+  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5310',
+  backendUrl: process.env.BACKEND_URL || 'http://localhost:8701',
   backendHealthPath: '/',
 
-  frontendStartCmd: './start-all.sh   (Vite on 5180, runtime server.runtime.ts on 8540)',
-  backendStartCmd: './start-all.sh   (base agent on 8541, page agents on 8543 and 8544)',
+  frontendStartCmd: './start-all.sh   (Vite on 5310, runtime server.runtime.ts on 8700)',
+  backendStartCmd: './start-all.sh   (base agent on 8701, page agents on 8543 and 8544)',
 
   demoSuffix: '',
 

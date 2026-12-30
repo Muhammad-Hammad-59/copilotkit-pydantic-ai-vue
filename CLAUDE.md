@@ -19,14 +19,14 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 ## This harness
 
 - Ports (never 3000 / 8000):
-  - **5180**: frontend (Vite)
-  - **8540**: runtime (my-copilot-app/server.runtime.ts, one runtime per path prefix)
-  - **8541**: base Pydantic AI agent (backend/main.py): chat, frontend tools, MCP Apps, WebMCP pages
+  - **5310**: frontend (Vite)
   - **8543**: page agents: tool rendering (backend/pages_genui.py)
   - **8544**: page agents: shared state, HITL, sub-agents (backend/pages_interact.py)
   - **8545**: the Vue quickstart's own server.ts (BuiltInAgent; doc 8200), quickstart route only
+  - **8700**: runtime (my-copilot-app/server.runtime.ts, one runtime per path prefix)
+  - **8701**: base Pydantic AI agent (backend/main.py): chat, frontend tools, MCP Apps, WebMCP pages
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
-- Ports 5173 / 8200 / 8000 overridden; one CopilotRuntime per path prefix (`/<page>/api/copilotkit`) on 8540.
+- Ports 5173 / 8200 / 8000 overridden; one CopilotRuntime per path prefix (`/<page>/api/copilotkit`) on 8700.
 - The Vue quickstart's steps only set up BuiltInAgent: the runtime's HttpAgents and the agents behind them are harness wiring.
 - Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, threads pages).
 - `vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.

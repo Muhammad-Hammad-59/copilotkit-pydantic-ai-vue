@@ -10,7 +10,7 @@ const variant = ref(location.search.slice(1));
 </script>
 
 <template>
-  <CopilotKitProvider runtime-url="http://localhost:8540/chat/api/copilotkit">
+  <CopilotKitProvider runtime-url="http://localhost:8700/chat/api/copilotkit">
     <div style="height: 100vh">
       <SupportChat v-if="variant === 'assistant'" />
       <SupportChatDisclaimer v-else-if="variant === 'disclaimer'" />

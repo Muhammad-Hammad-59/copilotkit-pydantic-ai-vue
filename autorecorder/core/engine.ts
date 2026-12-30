@@ -22,7 +22,7 @@ import {
   writeFailureLog,
   type LogSource,
 } from './failure-evidence';
-import { trimClipHead } from './trim-head';
+import { encodeClipH264, h264Enabled, trimClipHead } from './trim-head';
 import { generateIdeHtml, type IdeTabConfig } from './ide/generator';
 import { setFast } from './fast';
 import { pageStatuses } from './working';
@@ -48,7 +48,7 @@ async function humanScrollCodeViewport(
   viewIdx: number,
 ): Promise<void> {
   if (startLine <= 14) {
-    await sleep(300);
+    await sleep(150);
     return;
   }
 
@@ -66,7 +66,7 @@ async function humanScrollCodeViewport(
     const distance = targetY - startY;
     if (Math.abs(distance) < 15) return;
 
-    const steps = 32;
+    const steps = 16; // ~0.3 s ease
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
       // Smooth cubic ease-in-out
@@ -77,7 +77,7 @@ async function humanScrollCodeViewport(
     }
   }, { targetY: targetScrollTop, idx: viewIdx });
 
-  await sleep(350);
+  await sleep(200);
 }
 
 /** Current scroll offset of the doc page's scroller (or the window). */
@@ -148,6 +148,54 @@ async function scrollDocCodeBlockIntoView(
 }
 
 /**
+ * Puts the doc page's code tabs on `label` (e.g. "Angular") the way a reader does: scroll to the
+ * first tab group that has that tab, glide to it and click it. Nothing when it is already selected
+ * or the page has no such tab. Returns what happened, for the log.
+ */
+async function selectDocTab(page: Page, label: string): Promise<'selected' | 'already' | 'missing' | 'failed'> {
+  const found = await page
+    .evaluate((want) => {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]')) as HTMLElement[];
+      const tab = tabs.find((t) => (t.textContent ?? '').trim() === want && t.getBoundingClientRect().width > 0);
+      if (!tab) return 'missing';
+      if (tab.getAttribute('aria-selected') === 'true') return 'already';
+      const scroller = ((window as any).__autorecordScroller as HTMLElement | null) ?? null;
+      const r = tab.getBoundingClientRect();
+      const wanted = 320; // where the tab row should land
+      if (r.top < 120 || r.bottom > window.innerHeight - 120) {
+        if (scroller) scroller.scrollTo({ top: scroller.scrollTop + r.top - wanted, behavior: 'smooth' });
+        else window.scrollTo({ top: window.scrollY + r.top - wanted, behavior: 'smooth' });
+      }
+      (window as any).__autorecordDocTab = tab;
+      return 'scroll';
+    }, label)
+    .catch(() => 'failed' as const);
+  if (found !== 'scroll') return found as 'already' | 'missing' | 'failed';
+  await sleep(900);
+  const box = await page
+    .evaluate(() => {
+      const tab = (window as any).__autorecordDocTab as HTMLElement | null;
+      if (!tab) return null;
+      const r = tab.getBoundingClientRect();
+      return { x: r.left, y: r.top, width: r.width, height: r.height };
+    })
+    .catch(() => null);
+  if (!box) return 'failed';
+  await humanGlide(page, box.x + box.width / 2 + between(-4, 4), box.y + box.height / 2, 20);
+  await humanClick(page);
+  const on = await page
+    .waitForFunction(
+      () => ((window as any).__autorecordDocTab as HTMLElement | null)?.getAttribute('aria-selected') === 'true',
+      undefined,
+      { timeout: 3000 },
+    )
+    .then(() => true)
+    .catch(() => false);
+  await pause(500);
+  return on ? 'selected' : 'failed';
+}
+
+/**
  * Selects a doc-page code block the way a reader does: press at its first
  * line, drag to its last. The selection is the browser's own -- extended with
  * `caretRangeFromPoint` under the cursor on every step -- so it paints exactly
@@ -168,8 +216,9 @@ async function dragSelectDocCode(
   await sleep(between(60, 140));
   await page.evaluate(`(function(){var c=document.getElementById('playwright-virtual-mouse');if(c)c.style.transform='translate(-4px, -2px) scale(0.9)';})()`).catch(() => {});
 
+  // Doc-snippet highlight drag: ~0.45 s.
   const steps = 16;
-  const stepMs = Math.min(70, Math.max(30, 950 / steps));
+  const stepMs = Math.min(35, Math.max(15, 450 / steps));
   let selecting = true;
   for (let i = 1; i <= steps; i++) {
     const t = i / steps;
@@ -643,10 +692,16 @@ export class RecordingEngine {
         await video.saveAs(finalWebm);
         resetTimeline();
         // Cut the still doc page at the head (starts ~1 s before the first cursor move).
-        trimClipHead(finalWebm, firstCursorMoveS());
+        let finalClip = finalWebm;
+        if (h264Enabled()) {
+          finalClip = encodeClipH264(finalWebm, firstCursorMoveS());
+          savedFilename = basename(finalClip);
+        } else {
+          trimClipHead(finalWebm, firstCursorMoveS());
+        }
         await video.delete().catch(() => {});
         if (announceSuccess) {
-          console.log(`\n🎥 [RECORDING SUCCESSFUL]: ${finalWebm}\n`);
+          console.log(`\n🎥 [RECORDING SUCCESSFUL]: ${finalClip}\n`);
         }
       } catch (err) {
         console.warn(`Video save note: ${err}`);
@@ -698,9 +753,9 @@ export class RecordingEngine {
     await paint(from);
 
     // Drag down: one visual step per line, faster on long ranges, a little
-    // uneven like a hand on a mouse. Whole selection bounded at ~1.2s.
+    // uneven like a hand on a mouse. Whole selection bounded at ~0.6s.
     const lines = Math.max(1, to - from);
-    const stepMs = Math.min(45, Math.max(14, 1100 / lines));
+    const stepMs = Math.min(22, Math.max(7, 550 / lines));
     const bottom = lastVisible ? lastVisible.y + lastVisible.height / 2 : first.y + lines * first.height;
     for (let n = from + 1; n <= to; n++) {
       const t = (n - from) / lines;
@@ -752,6 +807,7 @@ export class RecordingEngine {
     nextApp: 'vscode' | 'chrome' | 'terminal',
     timeouts: RecorderTimeouts,
     navigateNext?: () => Promise<unknown>,
+    docTab?: string,
   ): Promise<string | null> {
     // A spot near (cx, cy), never the same pixel twice: +-60-120 px on each axis.
     const near = (cx: number, cy: number): [number, number] => [
@@ -792,18 +848,25 @@ export class RecordingEngine {
         console.warn(`   ⚠️ Doc page height still changing after 6s; scrolling anyway.`);
       }
 
+      // The page's code tabs on the framework under test (`docTab`), clicked as a reader would.
+      if (docTab) {
+        const tab = await selectDocTab(page, docTab);
+        console.log(`   Doc tab "${docTab}": ${tab}`);
+      }
+
       // Skim the whole page to the bottom in wheel bursts, so the clip shows
       // all of the doc, then come back up to its first code block.
       console.log(`   Skimming the doc page to the bottom...`);
-      await humanScrollDown(page, 20000, 4500, { toBottom: true });
+      // Speed: wheel notches x SCROLL_SPEED (cursor.ts), and 1.8 s of reading pauses across the skim.
+      await humanScrollDown(page, 20000, 1800, { toBottom: true });
       // A late hydration remount resets the scroller to the top. If that
       // happened under the skim, do it once more now that the page is settled.
       if ((await docScrollTop(page)) < 200) {
         console.log(`   Page snapped back to the top (late hydration); skimming again...`);
         await pause(400);
-        await humanScrollDown(page, 20000, 4500, { toBottom: true });
+        await humanScrollDown(page, 20000, 1800, { toBottom: true });
       }
-      await pause(500);
+      await pause(300);
       // Error clips: the evidence highlight is the doc selection; a generic snippet drag first
       // reads as a stray selection of the wrong block.
       const codeBox = await scrollDocCodeBlockIntoView(page);
@@ -817,7 +880,7 @@ export class RecordingEngine {
         await humanGlide(page, rx, ry);
       }
       // A beat on the selected snippet before switching apps.
-      await pause(900);
+      await pause(500);
 
       console.log(`   🖱️ Switching to ${nextApp} via Windows 11 Taskbar...`);
       await clickTaskbarApp(page, nextApp, navigateNext);
@@ -946,7 +1009,8 @@ export class RecordingEngine {
       // The drag is time spent looking at the code, so it comes out of the
       // dwell rather than on top of it; the take stays the same length.
       await pause(
-        tabs[idx].scrollOnly ? Math.max(3200, opts.dwellMs) : plain ? Math.max(1800, opts.dwellMs) : Math.max(600, opts.dwellMs - dragMs),
+        // Minimum dwell per tab: 1500 ms scroll-only, 1100 ms plain, 400 ms after a drag.
+        tabs[idx].scrollOnly ? Math.max(1500, opts.dwellMs) : plain ? Math.max(1100, opts.dwellMs) : Math.max(400, opts.dwellMs - dragMs),
       );
     }
 
@@ -1381,7 +1445,7 @@ export class RecordingEngine {
       // there is no VS Code segment to click into.
       if (config.docOnly) {
         mark('doc');
-        const docNote = await this.showDocPage(page, config.docUrl, 'chrome', timeouts);
+        const docNote = await this.showDocPage(page, config.docUrl, 'chrome', timeouts, undefined, config.docTab);
         if (docNote) warnings.push(docNote);
         console.log(`   📄 Page is doc-only (empty section). Pausing for viewing...`);
         await pause(config.docViewDurationMs ?? 6000);
@@ -1414,6 +1478,7 @@ export class RecordingEngine {
               ideOpened = true;
             }
           : undefined,
+        config.docTab,
       );
       if (docNote) warnings.push(docNote);
 
@@ -1427,7 +1492,7 @@ export class RecordingEngine {
       );
       try {
         await this.showIde(page, ideTabs, config.demoUrl, {
-          dwellMs: hasExtraTabs ? 1500 : 1800,
+          dwellMs: hasExtraTabs ? 900 : 1100,
           clickTabs: true,
           preparedUrl: ideUrl,
           alreadyOpen: ideOpened,

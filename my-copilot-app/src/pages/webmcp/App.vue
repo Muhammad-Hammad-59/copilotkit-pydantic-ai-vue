@@ -5,7 +5,7 @@ import OrderSearch from "./components/OrderSearch.vue";
 </script>
 
 <template>
-  <CopilotKitProvider runtime-url="http://localhost:8540/base/api/copilotkit">
+  <CopilotKitProvider runtime-url="http://localhost:8700/base/api/copilotkit">
     <OrderSearch />
     <CopilotChat />
   </CopilotKitProvider>

@@ -10,9 +10,9 @@ import "@copilotkit/vue/styles.css";
 </script>
 
 <template>
-  <!-- CHANGED: runtime-url (doc: /api/copilotkit, which Vite does not serve) -> harness runtime 8540 /threads; server.chat.ts registers "support"; the page shows no runtime -->
+  <!-- CHANGED: runtime-url (doc: /api/copilotkit, which Vite does not serve) -> harness runtime 8700 /threads; server.chat.ts registers "support"; the page shows no runtime -->
   <CopilotKitProvider
-    runtime-url="http://localhost:8540/threads/api/copilotkit"
+    runtime-url="http://localhost:8700/threads/api/copilotkit"
     public-license-key="ck_pub_..."
   >
     <CopilotChatConfigurationProvider agent-id="support">

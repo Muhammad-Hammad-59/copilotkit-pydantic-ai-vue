@@ -5,7 +5,7 @@ import MeetingApproval from "./components/MeetingApproval.vue";
 </script>
 
 <template>
-  <CopilotKitProvider runtime-url="http://localhost:8540/hitl/api/copilotkit">
+  <CopilotKitProvider runtime-url="http://localhost:8700/hitl/api/copilotkit">
     <MeetingApproval />
     <CopilotChat />
   </CopilotKitProvider>

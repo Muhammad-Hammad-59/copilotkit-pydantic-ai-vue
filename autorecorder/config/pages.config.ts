@@ -1,8 +1,8 @@
 /**
  * One entry per tested doc page of https://docs.copilotkit.ai/vue/pydantic-ai, in the order the clips are
- * numbered. docUrl, demoUrl and the filename are derived from project.config.ts. One Vite app (5180), one root per
- * route. Quickstart: its own server.ts (BuiltInAgent, 8545). Other pages: server.runtime.ts (8540), HttpAgents to
- * this repo's Pydantic AI agents (8541, 8543, 8544). id = assignment.json pages[].id, route = App.vue route.
+ * numbered. docUrl, demoUrl and the filename are derived from project.config.ts. One Vite app (5310), one root per
+ * route. Quickstart: its own server.ts (BuiltInAgent, 8545). Other pages: server.runtime.ts (8700), HttpAgents to
+ * this repo's Pydantic AI agents (8701, 8543, 8544). id = assignment.json pages[].id, route = App.vue route.
  */
 import { definePages } from '../core/types';
 import { PAGES_CHAT } from './pages-chat';

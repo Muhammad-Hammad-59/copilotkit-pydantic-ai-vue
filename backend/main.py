@@ -1,5 +1,5 @@
 # CHANGED: base agent of every page that shows no agent. The Vue docs give none, so this is the Pydantic AI quickstart's
-# main.py (docs.copilotkit.ai/pydantic-ai/quickstart) with port 8000 -> 8541.
+# main.py (docs.copilotkit.ai/pydantic-ai/quickstart) with port 8000 -> 8701.
 from pydantic_ai import Agent
 from pydantic_ai.ui.ag_ui import AGUIAdapter
 from starlette.applications import Starlette
@@ -19,4 +19,4 @@ app = Starlette(routes=[Route("/", run_agent, methods=["POST"])])
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("main:app", host="0.0.0.0", port=8541, reload=True)  # CHANGED: port 8541 (doc 8000; never 8000)
+    uvicorn.run("main:app", host="0.0.0.0", port=8701, reload=True)  # CHANGED: port 8701 (doc 8000; never 8000)

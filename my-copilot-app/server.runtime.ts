@@ -1,13 +1,13 @@
 // CHANGED: the Vue quickstart registers only BuiltInAgent. This is its server.ts (createCopilotNodeListener) with
 // HttpAgents to this repo's Pydantic AI agents instead (HttpAgent wiring: the docs' backend/ag-ui page).
-// One CopilotRuntime per path prefix, port 8540 (doc: 8200). Chat and threads prefixes: server.chat.ts.
+// One CopilotRuntime per path prefix, port 8700 (doc: 8200). Chat and threads prefixes: server.chat.ts.
 import { createServer } from "node:http";
 import { HttpAgent } from "@ag-ui/client";
 import { CopilotRuntime } from "@copilotkit/runtime/v2";
 import { createCopilotNodeListener } from "@copilotkit/runtime/v2/node";
 import { chatListeners } from "./server.chat";
 
-const BASE = process.env.AGENT_URL ?? "http://localhost:8541/"; // backend/main.py
+const BASE = process.env.AGENT_URL ?? "http://localhost:8701/"; // backend/main.py
 const GENUI = "http://localhost:8543"; // backend/pages_genui.py
 const INTERACT = "http://localhost:8544"; // backend/pages_interact.py
 
@@ -56,7 +56,7 @@ listeners.push(...chatListeners, {
   }),
 });
 
-const port = Number(process.env.PORT ?? 8540);
+const port = Number(process.env.PORT ?? 8700);
 
 createServer((req, res) => {
   const hit = listeners.find((l) => (req.url ?? "").startsWith(`${l.prefix}/api/copilotkit`));

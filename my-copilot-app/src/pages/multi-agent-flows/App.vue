@@ -5,7 +5,7 @@ import { CopilotChat, CopilotKitProvider } from "@copilotkit/vue/v2";
 </script>
 
 <template>
-  <CopilotKitProvider runtime-url="http://localhost:8540/chat/api/copilotkit">
+  <CopilotKitProvider runtime-url="http://localhost:8700/chat/api/copilotkit">
     <CopilotChat agent-id="my-agent" />
   </CopilotKitProvider>
 </template>

@@ -1,5 +1,5 @@
-// CHANGED: runtimes of the chat and threads pages, mounted by server.runtime.ts (8540):
-//   /chat/api/copilotkit     default + my-agent -> backend/main.py (8541)
+// CHANGED: runtimes of the chat and threads pages, mounted by server.runtime.ts (8700):
+//   /chat/api/copilotkit     default + my-agent -> backend/main.py (8701)
 //   /threads/api/copilotkit  the Headless Threads page's server.ts (Intelligence), also used by Threads Drawer
 import { HttpAgent } from "@ag-ui/client";
 import { CopilotKitIntelligence, CopilotRuntime } from "@copilotkit/runtime/v2";
@@ -9,7 +9,7 @@ try {
   process.loadEnvFile(".env.intelligence"); // CHANGED: local key file (gitignored); CI passes the env var
 } catch {}
 
-const url = process.env.AGENT_URL ?? "http://localhost:8541/";
+const url = process.env.AGENT_URL ?? "http://localhost:8701/";
 const runtimes: Record<string, CopilotRuntime> = {
   "/chat": new CopilotRuntime({ agents: { default: new HttpAgent({ url }), "my-agent": new HttpAgent({ url }) } }),
 };
